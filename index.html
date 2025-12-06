@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Quiz - Grade 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .company-header {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #f7b731);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .company-name {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            letter-spacing: 3px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .student-info-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .student-info-container.hidden {
+            display: none;
+        }
+
+        .student-info-container h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 3px solid #3498db;
+            border-radius: 8px;
+            font-family: 'Comic Sans MS', Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2ecc71;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .start-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(0);
+        }
+
+        .quiz-section {
+            display: none;
+        }
+
+        .quiz-section.active {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .quiz-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .project-title {
+            font-size: 1.8em;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+
+        .project-goal {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff9e6;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            min-height: 200px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .code-bank {
+            background: #f8f9fa;
+            border: 3px solid #95a5a6;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 150px;
+        }
+
+        .answer-area {
+            background: #ecf0f1;
+            border: 3px dashed #7f8c8d;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 150px;
+        }
+
+        .code-block {
+            padding: 15px 20px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: move;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: 3px solid rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            user-select: none;
+            list-style: none;
+        }
+
+        .code-block:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .code-block.dragging {
+            opacity: 0.5;
+            transform: rotate(2deg);
+        }
+
+        /* Block Colors - Scratch-style */
+        .event-block {
+            background: #ffca28;
+            color: #000;
+        }
+
+        .looks-block {
+            background: #9c27b0;
+            color: #fff;
+        }
+
+        .sound-block {
+            background: #e91e63;
+            color: #fff;
+        }
+
+        .motion-block {
+            background: #2196f3;
+            color: #fff;
+        }
+
+        .control-block {
+            background: #ff9800;
+            color: #fff;
+        }
+
+        .check-button {
+            display: block;
+            margin: 30px auto;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .check-button:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.3);
+        }
+
+        .check-button:active {
+            transform: translateY(0);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        .score-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .score-container.show {
+            display: block;
+        }
+
+        .score-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .student-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .student-details div {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 1.5em;
+            color: #555;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 2.5em;
+            }
+
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Company Header -->
+    <div class="company-header">
+        <div class="company-name">WISEROBOTICS</div>
+    </div>
+
+    <!-- Student Information Form -->
+    <div class="student-info-container" id="student-form">
+        <h2>👋 Welcome to the Coding Quiz!</h2>
+        <div>
+            <div class="form-group">
+                <label for="student-name">📝 Your Name:</label>
+                <input type="text" id="student-name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="student-class">🎓 Class / Form:</label>
+                <input type="text" id="student-class" required placeholder="e.g., Grade 1A">
+            </div>
+            <div class="form-group">
+                <label for="student-school">🏫 School Name:</label>
+                <input type="text" id="student-school" required placeholder="Enter your school name">
+            </div>
+            <button type="button" class="start-button" onclick="startQuiz()">🚀 Start Quiz!</button>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="quiz-section" id="quiz-section">
+        <h1>🎮 Coding Quiz - Drag the Blocks! 🎮</h1>
+        
+        <div class="quiz-container">
+            <!-- PROJECT A: Talking Animal -->
+            <div class="project">
+                <div class="project-title">Project A: Talking Animal 🦊</div>
+                <div class="project-goal">
+                    <strong>Goal:</strong> Arrange the blocks to make the animal say "Hello!" first, then say "I am a Fox!" when the green flag is clicked.
+                </div>
+                <div class="project-content">
+                    <div class="section">
+                        <div class="section-title">📦 Code Bank</div>
+                        <ul class="code-bank" id="code-bank-a">
+                            <li class="code-block looks-block" draggable="true" data-block="say-fox">Say "I am a Fox!" for 2 seconds</li>
+                            <li class="code-block event-block" draggable="true" data-block="green-flag-a">When Green Flag Clicked</li>
+                            <li class="code-block looks-block" draggable="true" data-block="say-hello">Say "Hello!" for 2 seconds</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">✅ Your Answer</div>
+                        <ul class="answer-area" id="answer-area-a"></ul>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback-a"></div>
+            </div>
+
+            <!-- PROJECT B: Color Changer -->
+            <div class="project">
+                <div class="project-title">Project B: Color Changer 🎨</div>
+                <div class="project-goal">
+                    <strong>Goal:</strong> Make the sprite change its color and play a pop sound every time you click on it.
+                </div>
+                <div class="project-content">
+                    <div class="section">
+                        <div class="section-title">📦 Code Bank</div>
+                        <ul class="code-bank" id="code-bank-b">
+                            <li class="code-block looks-block" draggable="true" data-block="change-color">Change color effect by 25</li>
+                            <li class="code-block event-block" draggable="true" data-block="sprite-clicked">When this Sprite Clicked</li>
+                            <li class="code-block sound-block" draggable="true" data-block="play-pop">Play Pop Sound</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">✅ Your Answer</div>
+                        <ul class="answer-area" id="answer-area-b"></ul>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback-b"></div>
+            </div>
+
+            <!-- PROJECT C: Simple Movement -->
+            <div class="project">
+                <div class="project-title">Project C: Simple Movement 🚶</div>
+                <div class="project-goal">
+                    <strong>Goal:</strong> Make the sprite move forward, wait, and then use the next costume to show it took a step.
+                </div>
+                <div class="project-content">
+                    <div class="section">
+                        <div class="section-title">📦 Code Bank</div>
+                        <ul class="code-bank" id="code-bank-c">
+                            <li class="code-block control-block" draggable="true" data-block="wait">Wait 1 seconds</li>
+                            <li class="code-block event-block" draggable="true" data-block="green-flag-c">When Green Flag Clicked</li>
+                            <li class="code-block looks-block" draggable="true" data-block="next-costume">Next costume</li>
+                            <li class="code-block motion-block" draggable="true" data-block="move-10">Move 10 steps</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">✅ Your Answer</div>
+                        <ul class="answer-area" id="answer-area-c"></ul>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback-c"></div>
+            </div>
+
+            <!-- PROJECT D: Dance Party -->
+            <div class="project">
+                <div class="project-title">Project D: Dance Party 💃</div>
+                <div class="project-goal">
+                    <strong>Goal:</strong> Make the sprite spin around, play music, and change size when you press the space key.
+                </div>
+                <div class="project-content">
+                    <div class="section">
+                        <div class="section-title">📦 Code Bank</div>
+                        <ul class="code-bank" id="code-bank-d">
+                            <li class="code-block looks-block" draggable="true" data-block="change-size">Change size by 10</li>
+                            <li class="code-block sound-block" draggable="true" data-block="play-music">Play Dance Music</li>
+                            <li class="code-block motion-block" draggable="true" data-block="turn-right">Turn right 15 degrees</li>
+                            <li class="code-block event-block" draggable="true" data-block="space-key">When Space Key Pressed</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">✅ Your Answer</div>
+                        <ul class="answer-area" id="answer-area-d"></ul>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback-d"></div>
+            </div>
+
+            <!-- PROJECT E: Repeat Pattern -->
+            <div class="project">
+                <div class="project-title">Project E: Repeat Pattern 🔁</div>
+                <div class="project-goal">
+                    <strong>Goal:</strong> Make the sprite say "Hi!" and move forward 5 times in a loop when the green flag is clicked.
+                </div>
+                <div class="project-content">
+                    <div class="section">
+                        <div class="section-title">📦 Code Bank</div>
+                        <ul class="code-bank" id="code-bank-e">
+                            <li class="code-block motion-block" draggable="true" data-block="move-5">Move 5 steps</li>
+                            <li class="code-block control-block" draggable="true" data-block="repeat-5">Repeat 5 times</li>
+                            <li class="code-block looks-block" draggable="true" data-block="say-hi">Say "Hi!" for 1 second</li>
+                            <li class="code-block event-block" draggable="true" data-block="green-flag-e">When Green Flag Clicked</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">✅ Your Answer</div>
+                        <ul class="answer-area" id="answer-area-e"></ul>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback-e"></div>
+            </div>
+
+            <button class="check-button" onclick="checkAnswers()">🌟 Check My Answers! 🌟</button>
+
+            <!-- Score Display -->
+            <div class="score-container" id="score-container">
+                <div class="score-title">📊 Your Final Results</div>
+                <div class="student-details" id="student-details"></div>
+                <div class="score-display" id="score-display">0%</div>
+                <div class="score-message" id="score-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store student information
+        let studentInfo = {
+            name: '',
+            class: '',
+            school: ''
+        };
+
+        // Correct answer keys for each project
+        const correctAnswers = {
+            'a': ['green-flag-a', 'say-hello', 'say-fox'],
+            'b': ['sprite-clicked', 'change-color', 'play-pop'],
+            'c': ['green-flag-c', 'move-10', 'wait', 'next-costume'],
+            'd': ['space-key', 'turn-right', 'play-music', 'change-size'],
+            'e': ['green-flag-e', 'repeat-5', 'say-hi', 'move-5']
+        };
+
+        let draggedElement = null;
+
+        // Start quiz function
+        function startQuiz() {
+            // Get student information
+            const name = document.getElementById('student-name').value.trim();
+            const studentClass = document.getElementById('student-class').value.trim();
+            const school = document.getElementById('student-school').value.trim();
+
+            // Validate inputs
+            if (!name || !studentClass || !school) {
+                alert('Please fill in all fields before starting the quiz!');
+                return;
+            }
+
+            // Store student information
+            studentInfo.name = name;
+            studentInfo.class = studentClass;
+            studentInfo.school = school;
+
+            // Hide form and show quiz
+            document.getElementById('student-form').classList.add('hidden');
+            document.getElementById('quiz-section').classList.add('active');
+
+            // Initialize drag and drop
+            initializeDragAndDrop();
+
+            // Scroll to top of quiz
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize drag and drop for all code blocks
+        function initializeDragAndDrop() {
+            const codeBlocks = document.querySelectorAll('.code-block');
+            const allContainers = document.querySelectorAll('.code-bank, .answer-area');
+
+            codeBlocks.forEach(block => {
+                block.addEventListener('dragstart', handleDragStart);
+                block.addEventListener('dragend', handleDragEnd);
+            });
+
+            allContainers.forEach(container => {
+                container.addEventListener('dragover', handleDragOver);
+                container.addEventListener('drop', handleDrop);
+                container.addEventListener('dragenter', handleDragEnter);
+                container.addEventListener('dragleave', handleDragLeave);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDragEnter(e) {
+            if (this.classList.contains('answer-area') || this.classList.contains('code-bank')) {
+                this.style.background = '#d4edda';
+            }
+        }
+
+        function handleDragLeave(e) {
+            if (this.classList.contains('answer-area')) {
+                this.style.background = '#ecf0f1';
+            } else if (this.classList.contains('code-bank')) {
+                this.style.background = '#f8f9fa';
+            }
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+            e.preventDefault();
+
+            // Reset background colors
+            if (this.classList.contains('answer-area')) {
+                this.style.background = '#ecf0f1';
+            } else if (this.classList.contains('code-bank')) {
+                this.style.background = '#f8f9fa';
+            }
+
+            if (draggedElement !== this) {
+                // Get the element being dragged over
+                const afterElement = getDragAfterElement(this, e.clientY);
+                
+                if (afterElement == null) {
+                    this.appendChild(draggedElement);
+                } else {
+                    this.insertBefore(draggedElement, afterElement);
+                }
+            }
+
+            return false;
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.code-block:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // Check answers function
+        function checkAnswers() {
+            let correctCount = 0;
+            const totalProjects = 5;
+            const projectIds = ['a', 'b', 'c', 'd', 'e'];
+
+            // Check all projects
+            projectIds.forEach(projectId => {
+                if (checkProject(projectId)) {
+                    correctCount++;
+                }
+            });
+
+            // Calculate percentage
+            const percentage = Math.round((correctCount / totalProjects) * 100);
+
+            // Display score with student information
+            const scoreContainer = document.getElementById('score-container');
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreMessage = document.getElementById('score-message');
+            const studentDetails = document.getElementById('student-details');
+
+            // Show student information
+            studentDetails.innerHTML = `
+                <div><strong>Name:</strong> ${studentInfo.name}</div>
+                <div><strong>Class:</strong> ${studentInfo.class}</div>
+                <div><strong>School:</strong> ${studentInfo.school}</div>
+            `;
+
+            scoreContainer.classList.add('show');
+            scoreDisplay.textContent = percentage + '%';
+
+            // Change color based on score
+            if (percentage === 100) {
+                scoreDisplay.style.color = '#27ae60';
+                scoreMessage.textContent = '🎉 Perfect Score! You are a coding superstar! 🌟';
+            } else if (percentage >= 80) {
+                scoreDisplay.style.color = '#2ecc71';
+                scoreMessage.textContent = '🎊 Great job! You did really well! 👏';
+            } else if (percentage >= 60) {
+                scoreDisplay.style.color = '#f39c12';
+                scoreMessage.textContent = '👍 Good effort! Keep practicing! 💪';
+            } else {
+                scoreDisplay.style.color = '#e74c3c';
+                scoreMessage.textContent = '📚 Keep trying! You can do it! 🌈';
+            }
+
+            // Scroll to score
+            scoreContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function checkProject(projectId) {
+            const answerArea = document.getElementById(`answer-area-${projectId}`);
+            const blocks = answerArea.querySelectorAll('.code-block');
+            const feedback = document.getElementById(`feedback-${projectId}`);
+            
+            // Get the order of blocks in answer area
+            const studentAnswer = Array.from(blocks).map(block => block.getAttribute('data-block'));
+            
+            // Compare with correct answer
+            const correct = correctAnswers[projectId];
+            const isCorrect = JSON.stringify(studentAnswer) === JSON.stringify(correct);
+            
+            if (studentAnswer.length === 0) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Project ${projectId.toUpperCase()}: Please drag blocks to the answer area!`;
+                return false;
+            } else if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `Project ${projectId.toUpperCase()}: ✅ Correct! Great job! 🎉`;
+                return true;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Project ${projectId.toUpperCase()}: ❌ Not quite right. Try again!`;
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
